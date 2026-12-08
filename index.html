@@ -69,6 +69,22 @@
             padding: 4px;
             margin-top: 8px;
         }
+        .Belohnung {
+            width: 100%;
+            background: rgb(250, 184, 4);
+            color: White;
+            border: None;
+            border-radius: 8px;
+            padding: 4px;
+            margin-top: 8px;
+        }
+
+        #secret img {
+            width: 200px;
+            display: block;
+            margin: 15px auto;
+            border-radius: 12px;
+        }
 
     </style>
 </head>
@@ -97,7 +113,7 @@
         <input type="radio" name="q1" value="false"> uncool
         </label>
 
-        <button onclick="check()">Prüfen</button>
+        <button onclick="check(1)">Prüfen</button>
 
         <div id="r1"></div>
     </div>
@@ -105,32 +121,66 @@
     <div class="card">
         <h2>test</h2>
         <div>Wie cool ist dieses Quiz?</div>
+        <label>
+            <input type="radio" name="q2" value="false"> richtig scheiße
+        </label>
+
+        <label>
+            <input type="radio" name="q2" value="correct"> coolio cool
+        </label>
+
+        <button onclick="check(2)">Prüfen</button>
+
+         <div id="r2"></div>
     </div>
 
     <div class="card">
     <h2>dritter Test</h2>
     <div>Alles cool</div>
+    <label>
+        <input type="radio" name="q3" value="correct"> absolut
+    </label>
+     <label>
+        <input type="radio" name="q3" value="false"> absolut nicht
+    </label>
+    
+        <button onclick="check(3)">Prüfen</button>
+
+         <div id="r3"></div>
     </div>
 
+    <div class="card">
+        <h2>Geschenk</h2>
+        <div>Das war sicherlich anstrengend diese ganzen Knöpfe zu drücken also nimm das als Belohnung</div>
+    <button class='Belohnung' onclick="showGif()">Belohnung</button>
+
+    <div id="secret" style="display: none;">
+        <img src="bilder/dancing.gif" alt="Überraschung">
+    </div>
+    
+    </div>
 
 </div>
 
 <script>
-    function check() {
-        let selected = document.querySelector ('input[name="q1"]:checked')
-        if (selected?.value == 'correct') {
-            document.getElementById('r1').innerHTML = 'Jaaaa richtig';
+    function check(i) {
+        let selected = document.querySelector (`input[name="q${i}"]:checked`)
+        if (selected?.value == `correct`) {
+            document.getElementById(`r${i}`).innerHTML = 'Jaaaa richtig';
         } 
-        else if (selected?.value == 'maybe') {
-            document.getElementById('r1').innerHTML = 'naaahh da gibt es noch eine bessere Antwort';
+        else if (selected?.value == `maybe`) {
+            document.getElementById(`r${i}`).innerHTML = 'naaahh da gibt es noch eine bessere Antwort';
         }
-        else if (selected?.value == 'false'){
-            document.getElementById('r1').innerHTML = 'Nicht Lustig. Du bist uncool😐';
+        else if (selected?.value == `false`){
+            document.getElementById(`r${i}`).innerHTML = 'Nicht Lustig. Du bist uncool😐';
         }
           else  {
-            document.getElementById('r1').innerHTML = 'Du hast noch nichts ausgewählt. So schwer ist die Aufgabe nicht🙄';
+            document.getElementById(`r${i}`).innerHTML = 'Du hast noch nichts ausgewählt. So schwer ist die Aufgabe nicht🙄';
         }
     }
+    function showGif() {
+    document.getElementById('secret').style.display = 'block';
+}
 </script>
 
 </body>
