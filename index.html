@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+    <title>Programmieren Test</title>
+    <style>
+        body {
+            background: rgb(236, 255, 167);
+            color: rgb(116, 86, 31);
+            font-family: "Figtree", sans-serif;
+            margin: 0;
+        }
+
+        header {
+            background: rgb(234, 236, 119);
+            padding: 8px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(204, 156, 85, 0.322);
+
+        }
+
+        h1 {
+            font-size: 20px;
+            color: rgb(221, 131, 58);
+            margin-block-start: 0;
+            margin-block-end: 0;
+        }
+        
+        h2 {
+            font-size: 20xp;
+            color: rgb(221, 131, 58);
+            margin-block-start: 0;
+            margin-block-end: 0;
+        }
+
+        .Testi_Test {
+            font-size: 14xp;
+            color: rgb(165, 109, 36);
+        }
+
+        .pew {
+            padding: 16px;
+        }
+
+        .card {
+            background:rgb(241, 243, 143);
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(230, 217, 109, 0.322);
+            margin-bottom: 16px;
+        }
+
+        .card > * {
+            margin-bottom: 8px;
+        }
+
+        button {
+            width: 100%;
+            background: rgb(219, 90, 42);
+            color: White;
+            border: None;
+            border-radius: 8px;
+            padding: 4px;
+            margin-top: 8px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>huhu</h1>
+        <div class="Testi_Test">test testi test</div>
+    </header>
+
+<div class="pew">
+
+    <div class="card">
+        <h2>peewww</h2>
+        <div>Guck mal da ist eine Aufgabe:</div>
+        <div>Wie cool ist Lila?</div>
+        <label>
+        <input type="radio" name="q1" value="maybe"> Unnormal cool
+        </label>
+
+        <label>
+        <input type="radio" name="q1" value="correct"> Die coolste auf der Welt
+        </label>
+
+        <label> 
+        <input type="radio" name="q1" value="false"> uncool
+        </label>
+
+        <button onclick="check()">Prüfen</button>
+
+        <div id="r1"></div>
+    </div>
+
+    <div class="card">
+        <h2>test</h2>
+        <div>Wie cool ist dieses Quiz?</div>
+    </div>
+
+    <div class="card">
+    <h2>dritter Test</h2>
+    <div>Alles cool</div>
+    </div>
+
+
+</div>
+
+<script>
+    function check() {
+        let selected = document.querySelector ('input[name="q1"]:checked')
+        if (selected?.value == 'correct') {
+            document.getElementById('r1').innerHTML = 'Jaaaa richtig';
+        } 
+        else if (selected?.value == 'maybe') {
+            document.getElementById('r1').innerHTML = 'naaahh da gibt es noch eine bessere Antwort';
+        }
+        else if (selected?.value == 'false'){
+            document.getElementById('r1').innerHTML = 'Nicht Lustig. Du bist uncool😐';
+        }
+          else  {
+            document.getElementById('r1').innerHTML = 'Du hast noch nichts ausgewählt. So schwer ist die Aufgabe nicht🙄';
+        }
+    }
+</script>
+
+</body>
+
+</html>
