@@ -4,6 +4,8 @@ let farmCost = 25;
 let farms = 0;
 let monkeys = 0;
 let monkeyCost = 100;
+let fabrics = 0;
+let fabricCost = 500;
 
 const bananabutton = document.getElementById("bananabutton");
 const bananaCount = document.getElementById("bananaCount");
@@ -12,6 +14,8 @@ const buyFarm = document.getElementById('buyFarm');
 const farmCostText = document.getElementById ('farmCost');
 const buyMonkey = document.getElementById("buyMonkey");
 const monkeyCostText = document.getElementById("monkeyCost");
+const buyFabric = document.getElementById('buyFabric');
+const fabricCostText = document.getElementById('fabricCost')
 
 
 
@@ -44,6 +48,15 @@ buyMonkey.addEventListener('click', function() {
     }
 })
 
+buyFabric.addEventListener('click', function() {
+    if (bananas >= fabricCost) {
+        bananas = bananas - fabricCost;
+        fabrics = fabrics + 1;
+        bananasPerSecond = bananasPerSecond + 25;
+        fabricCost = Math.floor(fabricCost * 1.7);
+        updateDisplay();
+    }
+})
 function spawnBananaParticles(amount) {
 
     const rect = bananabutton.getBoundingClientRect();
@@ -75,6 +88,11 @@ function updateDisplay() {
     bananasPerSecondText.textContent = bananasPerSecond + ' Bananen pro Sekunde';
     farmCostText.textContent = farmCost;
     monkeyCostText.textContent = monkeyCost;
+    fabricCostText.textContent = fabricCost;
+
+    buyFarm.disabled = bananas < farmCost;
+    buyMonkey.disabled = bananas < monkeyCost;
+    buyFabric.disabled = bananas < fabricCost;
 }
 
 setInterval(function() {
