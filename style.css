@@ -1,0 +1,92 @@
+body {
+    background: rgb(248, 248, 171);
+    color: rgb(119, 88, 48);
+    font-family: "Figtree", sans-serif;
+    margin: 0;
+    text-align: center;
+}
+
+header {
+    background: rgb(236, 222, 98);
+    padding: 8px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(204, 156, 85, 0.322);
+}
+
+h1 {
+    font-size: 20px;
+    color: rgb(221, 131, 58);
+    margin-block-start: 0;
+    margin-block-end: 0;
+}
+
+.erklärung {
+    font-size: 16xp;
+    color: rgb(170, 97, 37);
+}
+
+h2 {
+    color: rgb(207, 113, 36);
+    font-size: 28px;
+    margin-block-start: 1;
+    margin-block-end: 0;
+    text-align: center;
+}
+
+#bananabutton {
+    font-size: 100px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+#bananabutton:hover {
+    transform: scale(0.9)
+}
+
+#bananabutton:active {
+    transform: scale(0.87)
+}
+
+.banana-particle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 18px;
+    z-index: 1000;
+    animation: bananaFly 0.8s ease-out forwards;
+}
+@keyframes bananaFly {
+    0% {
+        opacity: 1;
+        transform: translate(0,0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--move-x), -100px);
+    }
+}
+
+.upgrade {
+    background-color: rgb(251, 255, 214);
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 15px;
+    width: 250px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.upgrade button {
+    background-color: #ffda60;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.upgrade button:hover {
+    background-color: #d4a900;
+}
+
