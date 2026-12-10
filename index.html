@@ -17,11 +17,41 @@
         <div class="erklärung">Sammel so viele Bananen wie du kannst</div>
     </header>
 
-    <h2 id="bananaCount">0 Bananen</h2>
-    <p id="bananaPerSecond">0 Bananen pro Sekunde</p>
+    <main class="gameArea">
 
-    <button id="bananabutton">🍌</button>
+        <section class="clickerArea">
+            <h2 id="bananaCount">0 Bananen</h2>
+            <p id="bananaPerSecond">0 Bananen pro Sekunde</p>
+            <p id="clicksPerSecond">1 Banane pro Klick</p>
 
+            <button id="bananabutton">
+                <img src="images/banane.png" alt="Banane">
+            </button>
+
+        </section>
+
+
+    <aside class="emilySide locked" id="emilySide">
+        <div class="emilyLockedLabel">
+         Noch nicht freigeschaltet
+        </div>
+
+        <div class="emilyCharacter">
+            👤
+        </div>
+
+        <div class="emilyInfo">
+            <p id="emilyStatus">Emily ist noch nicht freigeschaltet</p>
+            <p id="emilyLevel">Level 0</p>
+        </div>
+
+    </aside>
+
+
+    </main>
+
+
+<div class="shopdock"> 
     <header class="Titel">
     <h4>Shop</h4>
     </header>
@@ -29,8 +59,24 @@
 
     <header class="shopHintergrund">
         <div class="shop">
+
+
+            <div class="upgrade emilyUpgrade">
+                <h3>
+                    <img src="images/emily.png" alt="Emily">
+                    Emily
+                </h3>
+                <p>Gibt dir +1 Klick pro Sekunde</p>
+                <p>Kosten: <span id="emilyCost">150</span> Bananen</p>
+                <button id="buyEmily">Kaufen</button>
+
+            </div>
+
             <div class="upgrade">
-                <h3>🌴Bananenplantage</h3>
+                <h3>
+                    <img src="images/farm.png" alt="Plantage">
+                    Bananenplantage
+                </h3>
                 <p>Produziert 1 Banane pro Sekunde</p>
                 <p>Kosten: <span id="farmCost">25</span> Bananen</p>
                 <button id="buyFarm">Kaufen</button>
@@ -39,7 +85,10 @@
             </div>
 
             <div class="upgrade">
-                <h3>🐒Affenhelfer</h3>
+                <h3>
+                    <img src="images/monkey.png" alt="Monkey">
+                    Affenhelfer
+                </h3>
                 <p>Produziert 5 Bananen pro Sekunde</p>
                 <p>Kosten: <span id='monkeyCost'>100</span> Bananen</p>
                 <button id="buyMonkey">Kaufen</button>
@@ -47,13 +96,18 @@
             </div>
 
             <div class="upgrade">
-                <h3>🏭Bananenfabrik</h3>
+                <h3>
+                    <img src="images/fabric.png" alt="fabric">
+                    Bananenfabrik
+                </h3>
                 <p>Produziert 25 Bananen pro Sekunde</p>
                 <p>Kosten: <span id='fabricCost'>500</span> Bananen</p>
                 <button id="buyFabric">Kaufen</button>
             </div>
-        <div>
+
+        </div>
     </header>
+</div>
 
     <script src="script.js"></script>
 </body>
