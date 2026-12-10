@@ -195,20 +195,30 @@ h4 {
 /* Positiob von Emily */
 .emilySide {
     position: absolute;
-    right: 5%;
+    right: 3%;
     bottom: 0;
-    width: 300px;
+    width: 420px;
+    max-width: 35%;
     text-align: center;
     background: none;
     padding: 0;
     box-shadow: none;
     border-radius: 0;
-    z-index: 1;
+    transition: transform 0.6s ease;
+}
+.emilyCharacter {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
 }
 
-.emilyCharacter {
-    font-size: 130px;
-    transition: transform 0.6s ease, opacity 0.6s ease;
+.emilyCharacter img {
+    width: 420px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
 }
 
 .emilyInfo {
@@ -257,9 +267,7 @@ h4 {
 }
 
 .emilySide.locked .emilyLockedLabel {
-    position: relative;
-    top: 45px;
-    z-index: 2;
+    transform: translateY(90px);
 }
 
 .emilySide h2 {
@@ -321,18 +329,23 @@ h4 {
         width: 110px;
         height: 110px;
     }
-    .emilySide {
-        position: relative;
-        right: auto;
-        bottom: auto;
-        width: 100%;
-        max-width: 300px;
+       .emilySide {
+        width: 190px;
+        max-width: 38%;
+        right: 2%;
     }
+
     .emilyCharacter img {
-        width: 180px;
+        width: 100%;
     }
     .shopHintergrund {
         padding: 10px 10px 20px;
+    }
+    .emilyCharacter img {
+    width: 220px;
+    }
+    .emilySide.locked .emilyLockedLabel {
+    transform: translateY(40px);
     }
 
 }
