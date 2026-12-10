@@ -6,6 +6,9 @@ let monkeys = 0;
 let monkeyCost = 100;
 let fabrics = 0;
 let fabricCost = 500;
+let bananasPerClick = 1;
+let emilyLevel = 0;
+let emilyCost = 150;
 
 const bananabutton = document.getElementById("bananabutton");
 const bananaCount = document.getElementById("bananaCount");
@@ -15,13 +18,19 @@ const farmCostText = document.getElementById ('farmCost');
 const buyMonkey = document.getElementById("buyMonkey");
 const monkeyCostText = document.getElementById("monkeyCost");
 const buyFabric = document.getElementById('buyFabric');
-const fabricCostText = document.getElementById('fabricCost')
+const fabricCostText = document.getElementById('fabricCost');
+const buyEmily = document.getElementById("buyEmily");
+const emilyCostText = document.getElementById("emilyCost");
+const clicksPerSecondText = document.getElementById("clicksPerSecond");
+const emilyStatus = document.getElementById("emilyStatus");
+const emilyLevelText = document.getElementById("emilyLevel");
+const emilySide = document.getElementById("emilySide");
+
 
 
 
 bananabutton.addEventListener("click", function() {
-    bananas = bananas + 1;
-    bananaCount.textContent = bananas + " Bananen";
+    bananas = bananas + bananasPerClick;
 
     spawnBananaParticles(1);
     updateDisplay();
@@ -57,6 +66,22 @@ buyFabric.addEventListener('click', function() {
         updateDisplay();
     }
 })
+
+
+buyEmily.addEventListener("click", function() {
+    if (bananas >= emilyCost) {
+        bananas = bananas - emilyCost;
+        emilyLevel = emilyLevel + 1;
+        bananasPerClick = bananasPerClick + 1;
+        emilyCost = Math.floor(emilyCost * 1.6);
+        updateDisplay();
+    }
+});
+
+
+
+
+
 function spawnBananaParticles(amount) {
 
     const rect = bananabutton.getBoundingClientRect();
@@ -89,17 +114,32 @@ function updateDisplay() {
     farmCostText.textContent = farmCost;
     monkeyCostText.textContent = monkeyCost;
     fabricCostText.textContent = fabricCost;
+    clicksPerSecondText.textContent = bananasPerClick + " Bananen pro Klick";
+    emilyCostText.textContent = emilyCost;
+    emilyLevelText.textContent = "Level " + emilyLevel;
+    emilySide.classList.toggle("unlocked", emilyLevel > 0);
+    emilySide.classList.toggle("locked", emilyLevel === 0);
+
+    if (emilyLevel > 0) {
+        emilyStatus.textContent = "Emily hilft dir beim Klicken!";
+    } 
+    else {
+        emilyStatus.textContent = "Emily ist noch nicht freigeschaltet.";
+    }
+
+buyEmily.disabled = bananas < emilyCost;
 
     buyFarm.disabled = bananas < farmCost;
     buyMonkey.disabled = bananas < monkeyCost;
     buyFabric.disabled = bananas < fabricCost;
 }
 
+updateDisplay();
+
 setInterval(function() {
     bananas = bananas + bananasPerSecond;
     if (bananasPerSecond > 0) {
-        spawnBananaParticles(Math.min(bananasPerSecond, 3));
+        spawnBananaParticles(1);
     }
-
     updateDisplay();
 }, 1000);
