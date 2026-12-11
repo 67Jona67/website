@@ -54,6 +54,13 @@ h4 {
     margin-block-end: 0;
     text-align: center;
 }
+.TextShop {
+    color: rgb(119, 88, 48);
+    padding: 0;
+    margin-block-start: 0.5;
+    margin-block-end: 0;
+    text-align: center;
+}
 /* ---- Alles für Banane Clicker ----- */
 #bananabutton {
     font-size: 125px;
@@ -283,7 +290,7 @@ h4 {
     transition: transform 0.6s ease, opacity 0.6s ease;
 }
 
-/* ------ Emily Upgrades ----- */
+/* ------ Emily Upgrade Button ----- */
 .emilyShopButton {
     position: absolute;
     top: 35px;
@@ -309,6 +316,85 @@ h4 {
 .emilySide.locked .emilyShopButton {
     display: none;
 }
+
+
+/* --------- Upgrade Menu -------- */
+/* Abdunklung hinter dem Menü */
+.emilyModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+/* Menü öffnen */
+.emilyModal.open {
+    display: flex;
+}
+/* Menu Fenster */
+.emilyMenu {
+    position: relative;
+    background: rgb(251, 255, 214);
+    color: rgb(119, 88, 48);
+    width: 600px;
+    max-width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+/* Überschrift */
+.emilyMenu h2 {
+    color: rgb(207, 113, 36);
+    margin-top: 0;
+}
+/* Schließen-Button */
+.closeEmilyMenu {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: rgb(119, 88, 48);
+    cursor: pointer;
+}
+/* Emily und ihre Statistiken */
+.emilyMenuContent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+.emilyMenuContent img {
+    width: 180px;
+    height: 200px;
+    object-fit: contain;
+}
+.emilyMenuStats {
+    flex: 1;
+}
+.emilyMenuStats h3 {
+    color: rgb(207, 113, 36);
+    font-size: 23px;
+}
+/* Upgrade-Bereich */
+.emilyMenuUpgrades {
+    background: rgb(245, 227, 137);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
 
 
 
@@ -386,7 +472,23 @@ h4 {
         width: 220px;
         margin: 0;
     }
-
+    .emilyShopButton {
+        top: 10px;
+        right: 5px;
+        font-size: 16px;
+        padding: 8px 12px;
+    }
+    .emilyMenu {
+        padding: 20px;
+    }
+    .emilyMenuContent {
+        flex-direction: column;
+        gap: 5px;
+    }
+    .emilyMenuContent img {
+        width: 150px;
+        height: 150px;
+    }
 }
 
 /* ------- Optimierung für Laptop-Bildschirme ---- */
