@@ -8,7 +8,7 @@ let fabrics = 0;
 let fabricCost = 500;
 let bananasPerClick = 1;
 let emilyLevel = 0;
-let emilyCost = 150;
+let emilyCost = 10;
 
 const bananabutton = document.getElementById("bananabutton");
 const bananaCount = document.getElementById("bananaCount");
@@ -25,6 +25,11 @@ const clicksPerSecondText = document.getElementById("clicksPerSecond");
 const emilyStatus = document.getElementById("emilyStatus");
 const emilyLevelText = document.getElementById("emilyLevel");
 const emilySide = document.getElementById("emilySide");
+const openEmilyMenu = document.getElementById('openEmilyMenu');
+const closeEmilyMenu = document.getElementById('closeEmilyMenu');
+const emilyModal = document.getElementById('emilyModal');
+const menuEmilyLevel = document.getElementById('menuEmilyLevel');
+const menuEmilyClicks = document.getElementById('menuEmilyClicks');
 
 
 
@@ -78,6 +83,22 @@ buyEmily.addEventListener("click", function() {
     }
 });
 
+// ------- Emily-Menü öffnen -------- 
+openEmilyMenu.addEventListener("click", function() {
+    emilyModal.classList.add("open");
+});
+
+closeEmilyMenu.addEventListener("click", function() {
+    emilyModal.classList.remove("open");
+});
+
+// Schließt das Fenster wenn man außerhalb klickt 
+emilyModal.addEventListener("click", function(event) {
+    if (event.target === emilyModal) {
+        emilyModal.classList.remove("open");
+    }
+});
+
 
 
 
@@ -119,6 +140,8 @@ function updateDisplay() {
     emilyLevelText.textContent = "Level " + emilyLevel;
     emilySide.classList.toggle("unlocked", emilyLevel > 0);
     emilySide.classList.toggle("locked", emilyLevel === 0);
+    menuEmilyLevel.textContent = "Level " + emilyLevel;
+    menuEmilyClicks.textContent = bananasPerClick + " Bananen pro Klick";
 
     if (emilyLevel > 0) {
         emilyStatus.textContent = "Emily hilft dir beim Klicken!";
