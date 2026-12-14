@@ -54,11 +54,7 @@
 
 </aside>
 
-
-
     </main>
-
-
 
 <!-------- Emily Upgrade-Menü -------->
 <div class="emilyModal" id="emilyModal">
@@ -77,18 +73,83 @@
                 <p class='TextShop' id="menuEmilyClicks">
                     1 Banane pro Klick
                 </p>
-                <p class='TextShop'>Emily kostet nur Testweise 10 Bananen, das bleibt nicht für immer</p>
             </div>
         </div>
-        <div class="emilyMenuUpgrades">
-            <h3>Meine Upgrades</h3>
-            <p>Hier sollten bald hoffentlicht irgendwann Fähigkeiten stehen</p>
-            <p>6767676767</p>
-        </div>
+<div class="emilyMenuUpgrades">
+    <h3>Meine Upgrades</h3>
+
+    <!-- Gesperrte Ansicht -->
+    <div class="emilyLockedUpgrade" id="monkeyFriendshipLocked">
+        <div class="lockIcon">🔒</div>
+        <h4>Ab Level 3</h4>
+        <p>Dieses Upgrade ist noch gesperrt.</p>
     </div>
+
+    <!-- Tatsächliches Upgrade -->
+    <div class="emilyAbility" id="monkeyFriendshipUpgrade">
+
+        <h4>🐒 Affenfreundschaft</h4>
+
+        <p>
+            Emily freundet sich mit deinen Affenhelfern an.
+            Sie produzieren doppelt so viele Bananen.
+        </p>
+
+        <p>Kosten: 250 Bananen</p>
+
+        <button id="buyMonkeyFriendship">
+            Kaufen
+        </button>
+
+        <p id="monkeyFriendshipStatus">
+            Noch nicht freigeschaltet
+        </p>
+
+    </div>
+
+    <!-- Produktionsbonus gesperrt -->
+<div class="emilyLockedUpgrade" id="productionBonusLocked">
+    <div class="lockIcon">🔒</div>
+    <h4>Ab Level 10</h4>
+    <p>Dieses Upgrade ist noch gesperrt.</p>
 </div>
 
+<!-- Produktionsbonus freigeschaltet -->
+<div class="emilyAbility" id="productionBonusUpgrade">
 
+    <h4>🍌 Produktionsbonus</h4>
+
+    <p>
+        Alle 3 Minuten erhältst du einen Bonus
+        in Höhe von 60 Sekunden deiner aktuellen Produktion.
+    </p>
+
+    <p>Kosten: 1.000 Bananen</p>
+
+    <button id="buyProductionBonus">
+        Kaufen
+    </button>
+
+    <p id="productionBonusStatus">
+        Noch nicht freigeschaltet
+    </p>
+
+</div>
+</div>
+</div>
+</div>
+
+<div class="productionBonus" id="productionBonus">
+
+    <h3>Produktionsbonus</h3>
+
+    <p id="bonusTimer">Nächster Bonus in 3:00</p>
+
+    <button id="collectBonus" style="display: none;">
+        Bonus einsammeln
+    </button>
+
+</div>
 
 <div class="shopdock"> 
     <header class="Titel">
