@@ -9,6 +9,13 @@ let fabricCost = 500;
 let bananasPerClick = 1;
 let emilyLevel = 0;
 let emilyCost = 10;
+let monkeyFriendshipUnlocked = false;
+let bonusTime = 300;
+let bonusAvailable = false;
+let productionBonusUnlocked = false;
+let productionBonusAvailable = false;
+let productionBonusTime = 180;
+let productionBonusCost = 1000;
 
 const bananabutton = document.getElementById("bananabutton");
 const bananaCount = document.getElementById("bananaCount");
@@ -30,6 +37,17 @@ const closeEmilyMenu = document.getElementById('closeEmilyMenu');
 const emilyModal = document.getElementById('emilyModal');
 const menuEmilyLevel = document.getElementById('menuEmilyLevel');
 const menuEmilyClicks = document.getElementById('menuEmilyClicks');
+const buyMonkeyFriendship = document.getElementById("buyMonkeyFriendship");
+const monkeyFriendshipStatus = document.getElementById("monkeyFriendshipStatus");
+const monkeyFriendshipLocked = document.getElementById("monkeyFriendshipLocked");
+const productionBonusLocked = document.getElementById("productionBonusLocked");
+const productionBonusUpgrade = document.getElementById("productionBonusUpgrade");
+const buyProductionBonus = document.getElementById("buyProductionBonus");
+const productionBonusStatus = document.getElementById("productionBonusStatus");
+const productionBonus = document.getElementById("productionBonus");
+const bonusTimerText = document.getElementById("bonusTimer");
+const collectBonus = document.getElementById("collectBonus");
+
 
 
 
@@ -56,7 +74,7 @@ buyMonkey.addEventListener('click', function() {
     if (bananas >= monkeyCost) {
         bananas = bananas - monkeyCost;
         monkeys = monkeys + 1;
-        bananasPerSecond = bananasPerSecond + 5;
+        bananasPerSecond += monkeyFriendshipUnlocked ? 10 : 5;
         monkeyCost = Math.floor(monkeyCost * 1.6);
         updateDisplay();
     }
@@ -83,6 +101,43 @@ buyEmily.addEventListener("click", function() {
     }
 });
 
+buyMonkeyFriendship.addEventListener("click", function() {
+    if (bananas >= 250 && !monkeyFriendshipUnlocked) {
+        bananas -= 250;
+        monkeyFriendshipUnlocked = true;
+        bananasPerSecond += monkeyFriendshipUnlocked ? 10 : 5;;
+        monkeyFriendshipStatus.textContent = "Emily und die Affen sind nun die aller aller besten Freunde hihi";
+        buyMonkeyFriendship.textContent = "Freigeschaltet";
+        updateDisplay();
+    }
+});
+
+buyProductionBonus.addEventListener("click", function() {
+
+    if (bananas >= productionBonusCost && emilyLevel >= 10 && !productionBonusUnlocked) {
+        bananas -= productionBonusCost;
+        productionBonusUnlocked = true;
+        productionBonusTime = 180;
+        productionBonus.style.display = "block";
+        productionBonusStatus.textContent = "Freigeschaltet!";
+        buyProductionBonus.textContent = "Freigeschaltet";
+        updateDisplay();
+    }
+
+});
+
+collectBonus.addEventListener("click", function() {
+    if (productionBonusAvailable) {
+        let bonus = bananasPerSecond * 60;
+        bananas += bonus;
+        productionBonusAvailable = false;
+        productionBonusTime = 180;
+        collectBonus.style.display = "none";
+        updateDisplay();
+    }
+
+});
+
 // ------- Emily-Menü öffnen -------- 
 openEmilyMenu.addEventListener("click", function() {
     emilyModal.classList.add("open");
@@ -99,7 +154,19 @@ emilyModal.addEventListener("click", function(event) {
     }
 });
 
+collectBonus.addEventListener("click", function() {
+    if (bonusAvailable) {
+        let bonus = bananasPerSecond * 60;
+        bananas += bonus;
+        bonusAvailable = false;
+        bonusTime = 300;
+        collectBonus.style.display = "none";
+        bonusTimerText.textContent = "Nächster Bonus in 5:00";
+        spawnBananaParticles(5);
+        updateDisplay();
+    }
 
+});
 
 
 
@@ -142,6 +209,9 @@ function updateDisplay() {
     emilySide.classList.toggle("locked", emilyLevel === 0);
     menuEmilyLevel.textContent = "Level " + emilyLevel;
     menuEmilyClicks.textContent = bananasPerClick + " Bananen pro Klick";
+    buyMonkeyFriendship.disabled = bananas < 250 || monkeyFriendshipUnlocked || emilyLevel < 3;
+    monkeyFriendshipLocked.style.display = emilyLevel >= 3 ? "none" : "block";
+    monkeyFriendshipUpgrade.style.display = emilyLevel >= 3 ? "block" : "none";
 
     if (emilyLevel > 0) {
         emilyStatus.textContent = "Emily hilft dir beim Klicken!";
@@ -155,6 +225,15 @@ buyEmily.disabled = bananas < emilyCost;
     buyFarm.disabled = bananas < farmCost;
     buyMonkey.disabled = bananas < monkeyCost;
     buyFabric.disabled = bananas < fabricCost;
+
+    // Produktionsbonus im Emily-Shop
+    productionBonusLocked.style.display = emilyLevel >= 10 ? "none" : "block";
+    productionBonusUpgrade.style.display = emilyLevel >= 10 ? "block" : "none";
+    buyProductionBonus.disabled = bananas < productionBonusCost || productionBonusUnlocked;
+    if (productionBonusUnlocked) {
+        productionBonusStatus.textContent = "Emily kümmert sich um deine Produktion!";
+        buyProductionBonus.textContent = "Freigeschaltet";
+}
 }
 
 updateDisplay();
@@ -165,4 +244,22 @@ setInterval(function() {
         spawnBananaParticles(1);
     }
     updateDisplay();
+}, 1000);
+
+
+setInterval(function() {
+    if (productionBonusUnlocked && !productionBonusAvailable) {
+        productionBonusTime--;
+        let minutes = Math.floor(productionBonusTime / 60);
+        let seconds = productionBonusTime % 60;
+        bonusTimerText.textContent =
+            "Nächster Bonus in " +
+            minutes + ":" +
+            String(seconds).padStart(2, "0");
+        if (productionBonusTime <= 0) {
+            productionBonusAvailable = true;
+            bonusTimerText.textContent = "Dein Bonus ist bereit!";
+            collectBonus.style.display = "inline-block";
+        }
+    }
 }, 1000);
