@@ -387,16 +387,138 @@ h4 {
     color: rgb(207, 113, 36);
     font-size: 23px;
 }
-/* Upgrade-Bereich */
+/* -------- Emily Upgrade-Bereich -------- */
+
 .emilyMenuUpgrades {
-    background: rgb(245, 227, 137);
+    background: rgb(247, 230, 145);
     padding: 20px;
     border-radius: 15px;
     margin-top: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
+.emilyMenuUpgrades h3 {
+    color: rgb(166, 100, 40);
+    margin-bottom: 20px;
+}
 
+/* Gesperrte Upgrade-Karte */
+.emilyLockedUpgrade {
+    background: rgb(224, 193, 88);
+    border-radius: 15px;
+    padding: 35px 20px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+.lockIcon {
+    font-size: 35px;
+    margin-bottom: 5px;
+}
+.emilyLockedUpgrade h4 {
+    color: rgb(119, 88, 48);
+    font-size: 25px;
+    margin: 5px;
+}
+.emilyLockedUpgrade p {
+    color: rgb(119, 88, 48);
+    margin-bottom: 0;
+}
 
+/* Freigeschaltete Upgrade-Karte */
+.emilyAbility {
+    background: rgb(251, 255, 214);
+    border: 2px solid rgb(236, 213, 95);
+    border-radius: 15px;
+    padding: 20px;
+    transition: transform 0.2s;
+}
+.emilyAbility:hover {
+    transform: translateY(-3px);
+}
+.emilyAbility h4 {
+    color: rgb(207, 113, 36);
+    font-size: 22px;
+}
+.emilyAbility button {
+    background: rgb(255, 218, 96);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.emilyAbility button:hover {
+    background: rgb(212, 169, 0);
+}
+.emilyAbility button:disabled {
+    background: #cccccc;
+    color: #777777;
+    cursor: not-allowed;
+}
+#monkeyFriendshipStatus {
+    font-weight: bold;
+    color: rgb(166, 100, 40);
+}
+
+/* ----- Produktionsbonus ----- */
+
+#productionBonusUpgrade {
+    display: none;
+}
+
+.productionBonus {
+    display: none;
+    position: fixed;
+    top: 100px;
+    left: 20px;
+    background: rgb(255, 218, 96);
+    color: rgb(119, 88, 48);
+    padding: 15px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10;
+    min-width: 190px;
+}
+
+.productionBonus h3 {
+    color: rgb(166, 79, 47);
+    margin: 0 0 8px 0;
+}
+
+.productionBonus p {
+    margin: 5px 0;
+}
+
+#collectBonus {
+    background: rgb(166, 79, 47);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-family: "Figtree", sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+#collectBonus:hover {
+    background: rgb(130, 59, 35);
+    transform: scale(1.05);
+}
+
+#collectBonus:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+}
 
 
 
@@ -604,4 +726,3 @@ h4 {
         font-size: 22px;
     }
 }
-
